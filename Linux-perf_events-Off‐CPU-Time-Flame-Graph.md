@@ -1,9 +1,9 @@
-I tried using the steps from https://www.brendangregg.com/blog/2015-02-26/linux-perf-off-cpu-flame-graph.html , but encountered some issues. Here, I used the following steps to sucessfully perform **perf analysis on a single process** and genrate an off-cpu flame graph.
+I tried using the steps from https://www.brendangregg.com/blog/2015-02-26/linux-perf-off-cpu-flame-graph.html , but encountered some issues. Here, I used the following steps to sucessfully perform perf analysis on a single thread and genrate an off-cpu flame graph.
 
 1. run perf record to generate perf.data and run perf scrpt to decode into stacks
 
 ```bash
-# assume PID is 123456
+# assume TID is 123456
 sudo sysctl -w kernel.sched_schedstats=1
 sudo perf record -e sched:sched_stat_iowait --filter 'pid == 123456' -e sched:sched_stat_sleep --filter 'pid == 123456' -e sched:sched_switch --filter 'prev_pid == 123456 || next_pid == 123456' -a -g -o perf.data
 sudo perf script > perf-script.data
